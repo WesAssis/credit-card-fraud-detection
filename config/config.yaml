@@ -1,0 +1,91 @@
+# Model Configuration
+model:
+  # Available algorithms: logistic_regression, random_forest, xgboost, lightgbm
+  algorithms:
+    - logistic_regression
+    - random_forest
+    - xgboost
+  
+  # Cross-validation settings
+  cv_folds: 5
+  test_size: 0.2
+  random_state: 42
+  
+  # Hyperparameter tuning
+  hyperparameter_tuning:
+    enabled: true
+    method: "randomized_search"  # grid_search or randomized_search
+    n_iter: 50
+    scoring: "f1"
+  
+  # Model parameters
+  logistic_regression:
+    solver: "liblinear"
+    max_iter: 1000
+    class_weight: "balanced"
+  
+  random_forest:
+    n_estimators: [100, 200, 300]
+    max_depth: [10, 20, 30, null]
+    min_samples_split: [2, 5, 10]
+    min_samples_leaf: [1, 2, 4]
+    class_weight: "balanced"
+  
+  xgboost:
+    n_estimators: [100, 200, 300]
+    max_depth: [3, 6, 9]
+    learning_rate: [0.01, 0.1, 0.2]
+    subsample: [0.8, 0.9, 1.0]
+    colsample_bytree: [0.8, 0.9, 1.0]
+
+# Data Configuration
+data:
+  # File paths (relative to project root)
+  raw_data_path: "data/raw/creditcard.csv"
+  processed_data_path: "data/processed/"
+  
+  # Data processing
+  target_column: "Class"
+  feature_columns: "auto"  # "auto" to use all except target, or list of column names
+  
+  # Balancing strategy
+  balancing:
+    method: "undersampling"  # undersampling, oversampling, smote
+    ratio: 1.0  # target ratio of minority to majority class
+
+# Feature Engineering
+features:
+  scaling:
+    method: "standard"  # standard, minmax, robust, none
+    columns: ["Amount", "Time"]  # columns to scale, "all" for all numeric columns
+  
+  # Feature selection
+  selection:
+    enabled: false
+    method: "selectkbest"  # selectkbest, rfe, lasso
+    k_features: 20
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/fraud_detection.log"
+
+# Model Persistence
+persistence:
+  model_save_path: "models/"
+  model_format: "joblib"  # joblib or pickle
+  save_best_only: true
+
+# Evaluation Metrics
+evaluation:
+  primary_metric: "f1"
+  metrics:
+    - accuracy
+    - precision
+    - recall
+    - f1
+    - roc_auc
+  
+  # Threshold for classification (if not using default 0.5)
+  threshold: 0.5
